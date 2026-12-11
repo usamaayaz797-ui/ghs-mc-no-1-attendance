@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <link rel="icon" href="data:,">
+    <title>Daily Attendance | GHS MC No. 1 Layyah</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="GHS MC No. 1 Attendance home">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <span><strong>School Register</strong><small>DAILY ATTENDANCE</small></span>
+        </a>
+        <div class="school-card">
+          <span class="eyebrow">YOUR SCHOOL</span>
+          <strong>GHS MC No. 1</strong>
+          <span>Bumbay Bazar, Layyah</span>
+          <span class="emis">EMIS <b>32230250</b></span>
+        </div>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-link active" data-view="attendance"><span class="nav-icon">▦</span>Attendance</button>
+          <button class="nav-link" data-view="students"><span class="nav-icon">♙</span>Students</button>
+          <button class="nav-link" data-view="records"><span class="nav-icon">◷</span>Records</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="storage-dot"></span>
+          <span><strong>Saved on this device</strong><small>Export backups regularly</small></span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">School <span>/</span> <b id="breadcrumb-current">Attendance</b></div>
+          <div class="topbar-date" id="today-label"></div>
+        </header>
+
+        <section class="view active" id="view-attendance">
+          <div class="page-heading">
+            <div><p class="eyebrow">SCHOOL REGISTER</p><h1>Daily attendance</h1><p class="subheading">Take and review your class register.</p></div>
+            <button class="button button-outline" id="export-csv" type="button"><span aria-hidden="true">↓</span> Export CSV</button>
+          </div>
+          <div class="attendance-controls">
+            <label class="field"><span>Attendance date</span><input id="attendance-date" type="date"></label>
+            <label class="field"><span>Class</span><select id="attendance-class"></select></label>
+            <div class="section-badge"><span class="status-dot"></span>Single section</div>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card"><span class="summary-label">TOTAL STUDENTS</span><div><strong id="summary-total">0</strong><span class="summary-icon icon-blue">♙</span></div><small>Active students in class</small></article>
+            <article class="summary-card"><span class="summary-label">PRESENT</span><div><strong id="summary-present">0</strong><span class="summary-icon icon-green">✓</span></div><small>Marked present today</small></article>
+            <article class="summary-card"><span class="summary-label">ABSENT</span><div><strong id="summary-absent">0</strong><span class="summary-icon icon-red">×</span></div><small>Marked absent today</small></article>
+            <article class="summary-card"><span class="summary-label">ON LEAVE</span><div><strong id="summary-leave">0</strong><span class="summary-icon icon-amber">↗</span></div><small>Marked on leave today</small></article>
+          </div>
+          <section class="panel register-panel">
+            <div class="panel-heading">
+              <div><h2 id="register-title">Class register</h2><p id="register-caption">Mark the attendance for this date.</p></div>
+              <div class="register-actions"><button class="button button-light" id="mark-all-present" type="button">Mark all present</button><button class="button button-primary" id="save-attendance" type="button">Save attendance</button></div>
+            </div>
+            <div class="table-wrap">
+              <table class="register-table">
+                <thead><tr><th class="number-col">#</th><th>STUDENT NAME</th><th>ATTENDANCE</th></tr></thead>
+                <tbody id="register-body"></tbody>
+              </table>
+              <div class="empty-state" id="register-empty" hidden><span class="empty-icon">♙</span><strong>No students in this class yet</strong><p>Add students to the class roster to begin taking attendance.</p><button class="button button-primary" data-go="students" type="button">Add students</button></div>
+            </div>
+            <div class="register-footer"><span id="register-count">0 students</span><span id="save-indicator">Changes are not saved</span></div>
+          </section>
+          <p class="privacy-note"><span aria-hidden="true">ⓘ</span> Attendance is stored in this browser on this device. Export a backup regularly to keep your records safe.</p>
+        </section>
+
+        <section class="view" id="view-students">
+          <div class="page-heading">
+            <div><p class="eyebrow">CLASS ROSTERS</p><h1>Students</h1><p class="subheading">Manage the student list used for attendance.</p></div>
+          </div>
+          <section class="panel roster-panel">
+            <div class="panel-heading roster-heading"><div><h2>Student roster</h2><p>Add students to their class. Each class has one section.</p></div></div>
+            <form class="add-student-form" id="add-student-form">
+              <label class="field student-name-field"><span>Student name</span><input id="student-name" type="text" maxlength="100" placeholder="Enter full name" required></label>
+              <label class="field"><span>Class</span><select id="student-class"></select></label>
+              <button class="button button-primary add-student-button" type="submit">＋ Add student</button>
+            </form>
+            <div class="roster-toolbar">
+              <label class="field"><span>Show class</span><select id="roster-class"></select></label>
+              <span class="roster-total" id="roster-total"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="register-table">
+                <thead><tr><th class="number-col">#</th><th>STUDENT NAME</th><th>STATUS</th><th class="actions-col">ACTION</th></tr></thead>
+                <tbody id="students-body"></tbody>
+              </table>
+              <div class="empty-state" id="students-empty" hidden><span class="empty-icon">♙</span><strong>No students found</strong><p>Add a student above to build this class roster.</p></div>
+            </div>
+          </section>
+          <section class="panel data-panel">
+            <div><h2>Keep a safe copy</h2><p>Download a backup before moving to another device or browser.</p></div>
+            <div class="register-actions"><button class="button button-light" id="import-backup" type="button">Import backup</button><button class="button button-primary" id="export-backup" type="button">↓ Export backup</button><input id="backup-file" type="file" accept="application/json,.json" hidden></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-records">
+          <div class="page-heading">
+            <div><p class="eyebrow">ATTENDANCE HISTORY</p><h1>Records</h1><p class="subheading">Browse attendance saved for previous dates.</p></div>
+            <button class="button button-outline" id="records-export-csv" type="button"><span aria-hidden="true">↓</span> Export CSV</button>
+          </div>
+          <section class="panel records-panel">
+            <div class="records-toolbar">
+              <label class="field"><span>Filter by class</span><select id="records-class"></select></label>
+              <span id="records-count" class="roster-total"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="register-table records-table">
+                <thead><tr><th>DATE</th><th>CLASS</th><th>STUDENTS</th><th>PRESENT</th><th>ABSENT</th><th>ON LEAVE</th><th></th></tr></thead>
+                <tbody id="records-body"></tbody>
+              </table>
+              <div class="empty-state" id="records-empty" hidden><span class="empty-icon">◷</span><strong>No attendance records yet</strong><p>Saved class registers will appear here, organized by date.</p><button class="button button-primary" data-go="attendance" type="button">Take attendance</button></div>
+            </div>
+          </section>
+        </section>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
